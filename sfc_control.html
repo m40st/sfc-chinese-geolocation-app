@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SFC 中国語フレーズ練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;--sf:#0f0f0f;--sf2:#1a1a1a;--bd:#282828;--bd2:#1f1f1f;
+  --tx:#ffffff;--tx2:#888888;--tx3:#444444;
+  --accent:#7f5af0;--acc-dim:rgba(127,90,240,.1);
+  --ok:#2cb67d;--warn:#ff8906;--danger:#ef4565;--radius:6px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Noto Sans JP','Hiragino Sans',sans-serif;
+  background:var(--bg);color:var(--tx);
+  min-height:100vh;overflow-x:hidden;line-height:1.6;font-size:15px;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;cursor:pointer;}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button:disabled{opacity:.35;cursor:not-allowed;}
+
+.screen{display:none;flex-direction:column;align-items:center;min-height:100vh;}
+.screen.active{display:flex;}
+
+/* ── STICKY HEADER ── */
+.sticky-hd{
+  position:sticky;top:0;z-index:30;
+  width:100%;background:var(--bg);border-bottom:1px solid var(--bd);
+}
+.hd-inner{
+  width:100%;max-width:900px;margin:0 auto;
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.hd-left{display:flex;align-items:center;gap:10px;}
+.hd-title{font-size:1rem;font-weight:700;line-height:1.3;}
+.hd-sub{font-size:.75rem;color:var(--tx2);margin-top:1px;}
+.btn-back{
+  background:none;border:1px solid var(--bd);border-radius:var(--radius);
+  color:var(--tx2);font-size:.8rem;padding:5px 10px;white-space:nowrap;
+  transition:border-color .15s,color .15s;
+}
+.btn-back:hover{border-color:var(--accent);color:var(--tx);}
+.pid-badge{
+  font-size:.72rem;color:var(--tx3);background:var(--sf2);
+  border:1px solid var(--bd);border-radius:var(--radius);
+  padding:3px 8px;white-space:nowrap;
+}
+
+/* ── CONTENT ── */
+.w{width:100%;max-width:900px;margin:0 auto;}
+.section-pad{padding:24px 20px;}
+
+/* ── HOME ── */
+#s-home{justify-content:flex-start;}
+.home-title-block{
+  width:100%;padding:28px 20px 20px;
+  border-bottom:1px solid var(--bd2);
+}
+.home-title-block h1{font-size:1.1rem;font-weight:700;}
+.home-title-block p{font-size:.8rem;color:var(--tx2);margin-top:4px;}
+
+.menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:16px 20px;width:100%;
+}
+@media(max-width:400px){.menu-grid{grid-template-columns:1fr;}}
+.menu-card{
+  padding:20px 16px;
+  background:var(--sf);border:1px solid var(--bd);
+  border-radius:var(--radius);text-align:center;
+  transition:border-color .15s,background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.menu-card:hover,.menu-card:active{border-color:var(--accent);background:var(--sf2);}
+.menu-card-icon{font-size:1.5rem;margin-bottom:8px;color:var(--tx2);}
+.menu-card-title{font-size:.9rem;font-weight:700;line-height:1.3;}
+.menu-card-sub{font-size:.72rem;color:var(--tx2);margin-top:3px;}
+
+.home-nav{
+  width:100%;max-width:900px;padding:0 20px 40px;display:flex;gap:8px;
+}
+.btn-nav{
+  flex:1;padding:11px 8px;background:var(--sf);border:1px solid var(--bd);
+  color:var(--tx2);border-radius:var(--radius);font-size:.85rem;font-weight:500;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.btn-nav:hover{border-color:var(--accent);color:var(--tx);background:var(--sf2);}
+
+/* ── ID SETUP SCREEN ── */
+#s-setup{justify-content:center;padding:40px 20px;}
+.setup-box{
+  width:100%;max-width:400px;
+  background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius);
+  padding:28px 24px;
+}
+.setup-box h2{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.setup-box p{font-size:.82rem;color:var(--tx2);margin-bottom:20px;line-height:1.6;}
+.setup-label{font-size:.78rem;color:var(--tx2);margin-bottom:6px;}
+.setup-input{
+  width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:var(--radius);
+  color:var(--tx);font-size:1rem;font-family:inherit;
+  padding:10px 12px;margin-bottom:16px;
+}
+.setup-input:focus{outline:2px solid var(--accent);outline-offset:0;}
+.btn-prim{
+  width:100%;padding:12px;background:var(--accent);color:#fff;
+  border:none;border-radius:var(--radius);font-size:.9rem;font-weight:700;
+  transition:opacity .15s;
+}
+.btn-prim:hover{opacity:.85;}
+
+/* ── PRACTICE SCREEN ── */
+#s-practice{justify-content:flex-start;}
+.prac-top{
+  width:100%;max-width:900px;margin:0 auto;
+  padding:16px 20px 0;
+}
+.prac-progress{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;
+}
+.prog-label{font-size:.8rem;color:var(--tx2);}
+.prog-bar{height:4px;background:var(--bd);border-radius:2px;width:100%;margin-bottom:16px;}
+.prog-fill{height:4px;background:var(--accent);border-radius:2px;transition:width .3s;}
+.card{
+  background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius);
+  padding:24px 20px;margin-bottom:16px;min-height:160px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+}
+.card-zh{font-size:1.6rem;font-weight:700;line-height:1.4;margin-bottom:10px;}
+.card-py{font-size:.88rem;color:var(--accent);margin-bottom:6px;}
+.card-ja{font-size:.88rem;color:var(--tx2);}
+.card-hint{font-size:.75rem;color:var(--tx3);margin-top:12px;}
+.card-vocab{font-size:1.3rem;}
+
+.prac-actions{
+  width:100%;max-width:900px;margin:0 auto;padding:0 20px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.btn-mic{
+  width:100%;padding:16px;background:var(--sf);border:2px solid var(--bd);
+  border-radius:var(--radius);color:var(--tx2);font-size:.95rem;font-weight:700;
+  transition:border-color .15s,color .15s,background .15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-mic.listening{border-color:var(--danger);color:var(--danger);background:rgba(239,69,101,.08);}
+.btn-mic.ok{border-color:var(--ok);color:var(--ok);}
+.prac-sub-row{display:flex;gap:8px;}
+.btn-sub{
+  flex:1;padding:11px;background:var(--sf);border:1px solid var(--bd);
+  border-radius:var(--radius);color:var(--tx2);font-size:.82rem;
+  transition:border-color .15s,color .15s;
+}
+.btn-sub:hover{border-color:var(--accent);color:var(--tx);}
+
+.result-banner{
+  display:none;width:100%;max-width:900px;margin:0 auto;
+  padding:0 20px 12px;
+}
+.result-banner.show{display:block;}
+.rbanner{
+  padding:12px 16px;border-radius:var(--radius);font-size:.88rem;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.rbanner.ok{background:rgba(44,182,125,.12);color:var(--ok);border:1px solid rgba(44,182,125,.3);}
+.rbanner.ng{background:rgba(239,69,101,.1);color:var(--danger);border:1px solid rgba(239,69,101,.25);}
+.rbanner.skip{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd);}
+.r-rec{font-size:.78rem;font-weight:400;margin-top:3px;}
+.btn-next{
+  width:100%;max-width:900px;margin:0 auto;
+  display:block;padding:14px 20px;margin-top:8px;
+  background:var(--accent);color:#fff;border:none;border-radius:var(--radius);
+  font-size:.95rem;font-weight:700;transition:opacity .15s;
+}
+.btn-next:hover{opacity:.85;}
+
+/* ── RESULT SCREEN ── */
+#s-result{justify-content:flex-start;}
+.result-top{
+  width:100%;max-width:900px;margin:0 auto;padding:24px 20px 16px;
+  text-align:center;border-bottom:1px solid var(--bd2);
+}
+.result-top h2{font-size:1.1rem;font-weight:700;margin-bottom:4px;}
+.result-score{font-size:2.4rem;font-weight:700;color:var(--accent);margin:12px 0 4px;}
+.result-sub{font-size:.82rem;color:var(--tx2);}
+.result-list{width:100%;max-width:900px;margin:0 auto;padding:12px 20px 40px;}
+.result-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--bd2);
+}
+.r-status{font-size:1rem;flex-shrink:0;margin-top:1px;}
+.r-zh{font-size:.95rem;font-weight:700;}
+.r-ja{font-size:.78rem;color:var(--tx2);margin-top:1px;}
+.result-actions{
+  width:100%;max-width:900px;margin:0 auto;padding:0 20px 40px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.btn-warn{
+  padding:12px;background:rgba(255,137,6,.1);border:1px solid rgba(255,137,6,.3);
+  border-radius:var(--radius);color:var(--warn);font-size:.88rem;font-weight:700;
+  transition:background .15s;
+}
+.btn-warn:hover{background:rgba(255,137,6,.18);}
+.btn-secondary{
+  padding:12px;background:var(--sf);border:1px solid var(--bd);
+  border-radius:var(--radius);color:var(--tx2);font-size:.88rem;
+  transition:border-color .15s,color .15s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--tx);}
+
+/* ── LIST SCREENS ── */
+.list-actions{
+  width:100%;padding:8px 20px;
+  border-bottom:1px solid var(--bd2);
+  display:flex;gap:8px;
+}
+.btn-action{
+  flex:1;padding:9px;border-radius:var(--radius);font-size:.82rem;font-weight:700;
+  border:1px solid var(--bd);background:var(--sf);color:var(--tx2);
+  transition:border-color .15s,color .15s;
+}
+.btn-action.prim{border-color:var(--accent);color:var(--accent);}
+.btn-action:hover{background:var(--sf2);}
+.list-body{width:100%;max-width:900px;margin:0 auto;padding:8px 20px 60px;}
+.list-item{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 0;border-bottom:1px solid var(--bd2);
+}
+.li-main{flex:1;min-width:0;}
+.li-zh{font-size:.95rem;font-weight:700;}
+.li-py{font-size:.78rem;color:var(--accent);margin-top:1px;}
+.li-ja{font-size:.78rem;color:var(--tx2);margin-top:1px;}
+.btn-mark{
+  background:none;border:none;font-size:1.1rem;padding:4px 6px;
+  flex-shrink:0;transition:transform .1s;color:var(--tx3);
+}
+.btn-mark.on{color:var(--warn);}
+.btn-mark:hover{transform:scale(1.2);}
+
+/* ── HISTORY ── */
+.h-stats{font-size:.78rem;color:var(--tx2);}
+.h-item{
+  padding:12px 20px;border-bottom:1px solid var(--bd2);
+  width:100%;max-width:900px;margin:0 auto;
+}
+.h-item-title{font-size:.88rem;font-weight:700;}
+.h-item-meta{font-size:.75rem;color:var(--tx2);margin-top:2px;}
+.h-item-score{
+  display:inline-block;margin-top:4px;padding:2px 8px;
+  border-radius:3px;font-size:.75rem;font-weight:700;
+  background:var(--acc-dim);color:var(--accent);
+}
+
+/* ── SEND STATUS ── */
+.send-status{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--sf);border:1px solid var(--bd);border-radius:var(--radius);
+  padding:8px 16px;font-size:.78rem;color:var(--tx2);
+  pointer-events:none;opacity:0;transition:opacity .3s;z-index:200;
+}
+.send-status.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+  ① 参加者ID設定画面
+  ================================================================ -->
+<div id="s-setup" class="screen">
+  <div class="setup-box">
+    <h2>参加者IDを設定してください</h2>
+    <p>研究データの収集のため、匿名の参加者IDを設定します。<br>
+    イニシャル＋誕生月の数字を組み合わせた形式を推奨します。<br>
+    例：<strong>MK11</strong>（山田花子、11月生まれ）</p>
+    <div class="setup-label">参加者ID（半角英数字、4〜8文字）</div>
+    <input class="setup-input" id="pidInput" type="text" maxlength="8"
+           placeholder="例：MK11" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button class="btn-prim" onclick="saveParticipantId()">設定して始める</button>
+  </div>
+</div>
+
+<!-- ================================================================
+  ② ホーム画面
+  ================================================================ -->
+<div id="s-home" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div class="hd-left">
+        <div>
+          <div class="hd-title">SFC 中国語フレーズ練習</div>
+          <div class="hd-sub">フレーズ・単語を練習しよう</div>
+        </div>
+      </div>
+      <div class="pid-badge" id="pidBadge">ID: —</div>
+    </div>
+  </div>
+
+  <div class="home-title-block w">
+    <h1>練習メニュー</h1>
+    <p id="homeStats" style="font-size:.8rem;color:var(--tx2);margin-top:4px;"></p>
+  </div>
+
+  <div class="menu-grid w">
+    <button class="menu-card" onclick="startAllPhrases()">
+      <div class="menu-card-icon">💬</div>
+      <div class="menu-card-title">フレーズ練習</div>
+      <div class="menu-card-sub" id="phCount">— フレーズ</div>
+    </button>
+    <button class="menu-card" onclick="startAllVocab()">
+      <div class="menu-card-icon">📖</div>
+      <div class="menu-card-title">単語練習</div>
+      <div class="menu-card-sub" id="vocCount">— 単語</div>
+    </button>
+  </div>
+
+  <div class="home-nav w">
+    <button class="btn-nav" onclick="showPhraseList()">フレーズ一覧</button>
+    <button class="btn-nav" onclick="showVocabList()">単語一覧</button>
+    <button class="btn-nav" onclick="goHistory()">履歴</button>
+  </div>
+</div>
+
+<!-- ================================================================
+  ③ 練習画面
+  ================================================================ -->
+<div id="s-practice" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div class="hd-left">
+        <div>
+          <div class="hd-title" id="pracTitle">練習</div>
+          <div class="hd-sub" id="pracSub"></div>
+        </div>
+      </div>
+      <button class="btn-back" onclick="showScreen('s-home')">× 中断</button>
+    </div>
+  </div>
+
+  <div class="prac-top w">
+    <div class="prac-progress">
+      <span class="prog-label" id="progLabel">1 / 10</span>
+      <span class="prog-label" id="progScore">正解 0</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="card">
+      <div class="card-zh" id="cardZh">—</div>
+      <div class="card-py" id="cardPy"></div>
+      <div class="card-ja" id="cardJa"></div>
+      <div class="card-hint" id="cardHint"></div>
+    </div>
+  </div>
+
+  <div class="result-banner" id="resultBanner">
+    <div class="rbanner" id="rbannerInner">
+      <span id="rbannerIcon"></span>
+      <div>
+        <div id="rbannerMsg"></div>
+        <div class="r-rec" id="rbannerRec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prac-actions w">
+    <button class="btn-mic" id="btnMic" onclick="toggleMic()">
+      <span id="micIcon">🎤</span>
+      <span id="micLabel">マイクを押して発音</span>
+    </button>
+    <div class="prac-sub-row">
+      <button class="btn-sub" onclick="skipItem()">スキップ</button>
+      <button class="btn-sub" onclick="showAnswer()">答えを見る</button>
+    </div>
+  </div>
+
+  <button class="btn-next w" id="btnNext" onclick="nextItem()" style="display:none;margin:10px 20px 0;width:calc(100% - 40px);">次へ →</button>
+</div>
+
+<!-- ================================================================
+  ④ 結果画面
+  ================================================================ -->
+<div id="s-result" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div class="hd-title">練習結果</div>
+      <button class="btn-back" onclick="showScreen('s-home')">← ホーム</button>
+    </div>
+  </div>
+  <div class="result-top w">
+    <h2 id="resTitle">お疲れ様でした！</h2>
+    <div class="result-score" id="resScore">—</div>
+    <div class="result-sub" id="resSub"></div>
+  </div>
+  <div class="result-actions w" style="padding:16px 20px 8px;">
+    <button class="btn-warn" id="btnWrong" onclick="practiceWrong()">間違えたもののみ練習</button>
+    <button class="btn-secondary" onclick="showScreen('s-home')">ホームに戻る</button>
+  </div>
+  <div class="result-list" id="resultList"></div>
+</div>
+
+<!-- ================================================================
+  ⑤ フレーズ一覧
+  ================================================================ -->
+<div id="s-phrases" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div><div class="hd-title">フレーズ一覧</div></div>
+      <button class="btn-back" onclick="showScreen('s-home')">← 戻る</button>
+    </div>
+    <div class="list-actions">
+      <button class="btn-action prim" onclick="practiceMarkedPhrases()">★ ブックマーク練習</button>
+    </div>
+  </div>
+  <div class="list-body" id="phBody"></div>
+</div>
+
+<!-- ================================================================
+  ⑥ 単語一覧
+  ================================================================ -->
+<div id="s-vocab" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div><div class="hd-title">単語一覧</div></div>
+      <button class="btn-back" onclick="showScreen('s-home')">← 戻る</button>
+    </div>
+    <div class="list-actions">
+      <button class="btn-action prim" onclick="practiceMarkedVocab()">★ ブックマーク練習</button>
+    </div>
+  </div>
+  <div class="list-body" id="vocBody"></div>
+</div>
+
+<!-- ================================================================
+  ⑦ 履歴画面
+  ================================================================ -->
+<div id="s-history" class="screen">
+  <div class="sticky-hd">
+    <div class="hd-inner">
+      <div class="hd-left">
+        <div>
+          <div class="hd-title">学習履歴</div>
+          <div class="h-stats" id="hStats"></div>
+        </div>
+      </div>
+      <button class="btn-back" onclick="showScreen('s-home')">← 戻る</button>
+    </div>
+  </div>
+  <div id="hBody"></div>
+</div>
+
+<!-- 送信ステータス -->
+<div class="send-status" id="sendStatus"></div>
+
+<script>
+/* ================================================================
+   !! GAS URL — デプロイ後にここを書き換える !!
+   ================================================================ */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwr-lt54Xo0c3kdycpDxJo7Q0m3J3ENqQ3N7tFpVTf8NuPsC28O4n1Vh3QAK1xhQjJaNA/exec";   // ← GASのウェブアプリURLをここに貼り付ける
+
+/* ================================================================
+   DATA : フレーズ
+   ================================================================ */
+const PH = {
+  bus:{
+    approaching:[
+      {zh:"我快要迟到了。",py:"Wǒ kuàiyào chídào le.",ja:"授業に遅刻しそうだ。",k:["迟到"]},
+      {zh:"今天的考试怎么办…",py:"Jīntiān de kǎoshì zěnme bàn…",ja:"今日のテスト、どうしよう…",k:["考试","怎么办"]},
+      {zh:"糟了，我的公交卡没钱了。",py:"Zāo le, wǒ de gōngjiāo kǎ méi qián le.",ja:"やばい、交通カードの残高がない。",k:["公交卡","没钱"]},
+    ],
+    outdoor:[
+      {zh:"请问，食堂在哪里？",py:"Qǐngwèn, shítáng zài nǎlǐ?",ja:"すみません、食堂はどこですか？",k:["食堂","哪里"]},
+      {zh:"公交车开得太慢了。",py:"Gōngjiāochē kāi de tài màn le.",ja:"バスの速度が遅すぎる。",k:["公交车","太慢"]},
+      {zh:"不好意思，我用现金付款。",py:"Bù hǎoyìsi, wǒ yòng xiànjīn fùkuǎn.",ja:"すみません、現金で払います。",k:["现金","付款"]},
+      {zh:"请问，图书馆怎么走？",py:"Qǐngwèn, túshūguǎn zěnme zǒu?",ja:"すみません、図書館はどう行きますか？",k:["图书馆","怎么走"]},
+      {zh:"不好意思，我想充值。",py:"Bù hǎoyìsi, wǒ xiǎng chōngzhí.",ja:"すみません、チャージしたいです。",k:["充值"]},
+      {zh:"你想坐哪个位置？",py:"Nǐ xiǎng zuò nǎge wèizhì?",ja:"どの席に座る？",k:["位置","坐"]},
+      {zh:"今天公交车人太多了。",py:"Jīntiān gōngjiāochē rén tài duō le.",ja:"今日バス人が多すぎる。",k:["公交车","太多"]},
+    ],
+    departing:[
+      {zh:"今天应该不会迟到了。",py:"Jīntiān yīnggāi bú huì chídào le.",ja:"今日は遅刻しなくてすみそうだ。",k:["迟到","不会"]},
+      {zh:"我的公交卡快到期了。",py:"Wǒ de gōngjiāo kǎ kuài dào qī le.",ja:"定期券の期限が切れそうだ。",k:["公交卡","到期"]},
+      {zh:"我是第一次来这里。",py:"Wǒ shì dì yī cì lái zhèlǐ.",ja:"ここに来るのは初めてです。",k:["第一次"]},
+    ],
+  },
+  alpha:{
+    approaching:[
+      {zh:"今天需要办什么手续来着…",py:"Jīntiān xūyào bàn shénme shǒuxù láizhe…",ja:"今日は何の手続きをするんだっけ…",k:["手续"]},
+      {zh:"我的学生证找不到了。",py:"Wǒ de xuéshēngzhèng zhǎo bù dào le.",ja:"学生証が見つからない。",k:["学生证","找不到"]},
+      {zh:"希望今天手续能顺利办完。",py:"Xīwàng jīntiān shǒuxù néng shùnlì bànwán.",ja:"今日の手続きがうまくいくといいな。",k:["手续","顺利"]},
+    ],
+    indoor:[
+      {zh:"我想申请在学证明。",py:"Wǒ xiǎng shēnqǐng zàixué zhèngmíng.",ja:"在学証明書を申請したいです。",k:["在学","证明"]},
+      {zh:"请问，怎么申请成绩证明？",py:"Qǐngwèn, zěnme shēnqǐng chéngjì zhèngmíng?",ja:"成績証明書はどう申請しますか？",k:["成绩","证明"]},
+      {zh:"我的学生证丢了，请问怎么补办？",py:"Wǒ de xuéshēngzhèng diū le, qǐngwèn zěnme bǔbàn?",ja:"学生証をなくしました。再発行はどうすればいいですか？",k:["学生证","补办"]},
+      {zh:"最近压力很大，想找人聊聊。",py:"Zuìjìn yālì hěn dà, xiǎng zhǎo rén liáoliao.",ja:"最近ストレスが多くて、誰かに話したいです。",k:["压力","聊聊"]},
+      {zh:"我想预约健康咨询。",py:"Wǒ xiǎng yùyuē jiànkāng zīxún.",ja:"健康相談を予約したいです。",k:["健康","咨询"]},
+    ],
+    departing:[
+      {zh:"终于办完了，累死了。",py:"Zhōngyú bàn wán le, lèi sǐ le.",ja:"やっと手続きが終わった、疲れ果てた。",k:["终于","累"]},
+      {zh:"手续办完了，去上课吧。",py:"Shǒuxù bàn wán le, qù shàngkè ba.",ja:"手続きが終わった、授業に行こう。",k:["手续","上课"]},
+    ],
+  },
+  mu:{
+    approaching:[
+      {zh:"今天要去图书馆查资料。",py:"Jīntiān yào qù túshūguǎn chá zīliào.",ja:"今日は図書館で資料を調べなければ。",k:["图书馆","资料"]},
+      {zh:"那本书还在馆里吗？",py:"Nà běn shū hái zài guǎn lǐ ma?",ja:"あの本はまだ館内にありますか？",k:["书","馆里"]},
+      {zh:"我要去还书了。",py:"Wǒ yào qù huán shū le.",ja:"本を返しに行かなければ。",k:["还书"]},
+    ],
+    indoor:[
+      {zh:"我想借这本书。",py:"Wǒ xiǎng jiè zhè běn shū.",ja:"この本を借りたいです。",k:["借","书"]},
+      {zh:"这本书可以续借吗？",py:"Zhè běn shū kěyǐ xùjiè ma?",ja:"この本は延長できますか？",k:["续借"]},
+      {zh:"请问，可以借摄像机吗？",py:"Qǐngwèn, kěyǐ jiè shèxiàngjī ma?",ja:"ビデオカメラを借りることはできますか？",k:["摄像机","借"]},
+      {zh:"我想用3D打印机做一个模型。",py:"Wǒ xiǎng yòng 3D dǎyìnjī zuò yī gè móxíng.",ja:"3Dプリンターでモデルを作りたいです。",k:["打印机","模型"]},
+    ],
+    departing:[
+      {zh:"借到书了，回去好好读。",py:"Jiè dào shū le, huíqu hǎohǎo dú.",ja:"本を借りられた、帰ってちゃんと読もう。",k:["借到","书"]},
+      {zh:"3D打印做完了，效果不错。",py:"3D dǎyìn zuò wán le, xiàoguǒ búcuò.",ja:"3Dプリントが完成した、なかなか良い出来だ。",k:["打印","效果"]},
+    ],
+  },
+  sigma:{
+    approaching:[
+      {zh:"今天中午吃什么好？",py:"Jīntiān zhōngwǔ chī shénme hǎo?",ja:"今日のランチは何がいいかな？",k:["中午","吃什么"]},
+      {zh:"食堂今天会不会很挤？",py:"Shítáng jīntiān huì bu huì hěn jǐ?",ja:"今日の食堂は混んでいるかな？",k:["食堂","挤"]},
+      {zh:"我想去便利店买点东西。",py:"Wǒ xiǎng qù biànlìdiàn mǎi diǎn dōngxi.",ja:"コンビニで少し買い物したい。",k:["便利店","买"]},
+    ],
+    indoor:[
+      {zh:"请给我一份日式定食。",py:"Qǐng gěi wǒ yī fèn rìshì dìngshí.",ja:"日替わり定食を一つください。",k:["定食","一份"]},
+      {zh:"可以用学生证打折吗？",py:"Kěyǐ yòng xuéshēngzhèng dǎzhé ma?",ja:"学生証で割引できますか？",k:["学生证","打折"]},
+      {zh:"用手机支付可以吗？",py:"Yòng shǒujī zhīfù kěyǐ ma?",ja:"スマホで支払えますか？",k:["手机","支付"]},
+      {zh:"这个能帮我加热一下吗？",py:"Zhège néng bāng wǒ jiārè yīxià ma?",ja:"これを温めてもらえますか？",k:["加热"]},
+      {zh:"今天休息室好挤啊。",py:"Jīntiān xiūxishì hǎo jǐ a.",ja:"今日のラウンジめっちゃ混んでるね。",k:["休息室","挤"]},
+      {zh:"今天休息室还挺空的。",py:"Jīntiān xiūxishì hái tǐng kōng de.",ja:"今日のラウンジは空いてるね。",k:["休息室","空"]},
+      {zh:"今天食堂好挤啊。",py:"Jīntiān shítáng hǎo jǐ a.",ja:"今日の食堂めっちゃ混んでるね。",k:["食堂","挤"]},
+      {zh:"今天食堂人不多。",py:"Jīntiān shítáng rén bù duō.",ja:"今日の食堂は空いてるね。",k:["食堂","人不多"]},
+      {zh:"休息室没有空位，去空教室吃饭吧。",py:"Xiūxishì méiyǒu kòngwèi, qù kōng jiàoshì chīfàn ba.",ja:"ラウンジに席が空いてないから空き教室でご飯食べよう。",k:["休息室","空位","教室"]},
+      {zh:"这个看起来好好吃，而且很便宜。",py:"Zhège kàn qǐlái hǎo hǎo chī, érqiě hěn piányí.",ja:"これおいしそうだね、しかも安い。",k:["好吃","便宜"]},
+      {zh:"请打包。",py:"Qǐng dǎbāo.",ja:"テイクアウトお願いします。",k:["打包"]},
+      {zh:"不用收据，谢谢。",py:"Bú yòng shōujù, xièxie.",ja:"レシートいらないです、ありがとう。",k:["收据"]},
+    ],
+    departing:[
+      {zh:"吃饱了，下午也要加油。",py:"Chī bǎo le, xiàwǔ yě yào jiāyóu.",ja:"お腹いっぱいになった、午後も頑張ろう。",k:["吃饱","加油"]},
+      {zh:"买完东西了，去上课吧。",py:"Mǎi wán dōngxi le, qù shàngkè ba.",ja:"買い物が終わった、授業に行こう。",k:["买完","上课"]},
+    ],
+  },
+  lecture:{
+    approaching:[
+      {zh:"今天的课怎么样？",py:"Jīntiān de kè zěnmeyàng?",ja:"今日の授業はどうだった？",k:["今天的课"]},
+      {zh:"今天的考试怎么办…",py:"Jīntiān de kǎoshì zěnme bàn…",ja:"今日のテスト、どうしよう…",k:["考试","怎么办"]},
+      {zh:"快迟到了，快点走。",py:"Kuài chídào le, kuài diǎn zǒu.",ja:"遅刻しそう、急いで行こう。",k:["迟到","快点"]},
+    ],
+    indoor:[
+      {zh:"老师，我有一个问题想问您。",py:"Lǎoshī, wǒ yǒu yī gè wèntí xiǎng wèn nín.",ja:"先生、質問があります。",k:["老师","问题"]},
+      {zh:"这次作业的截止日期是什么时候？",py:"Zhècì zuòyè de jiézhǐ rìqī shì shénme shíhou?",ja:"今回の課題の締め切りはいつですか？",k:["作业","截止"]},
+      {zh:"你听懂今天的课了吗？",py:"Nǐ tīng dǒng jīntiān de kè le ma?",ja:"今日の授業、わかった？",k:["听懂","课"]},
+      {zh:"教授今天不来了，课取消了。",py:"Jiàoshòu jīntiān bù lái le, kè qǔxiāo le.",ja:"教授が今日来なくて、授業が休講になった。",k:["教授","取消"]},
+      {zh:"我们一起做这个小组作业吧。",py:"Wǒmen yīqǐ zuò zhège xiǎozǔ zuòyè ba.",ja:"一緒にこのグループ課題やろう。",k:["小组","作业"]},
+    ],
+    departing:[
+      {zh:"今天的课真有意思。",py:"Jīntiān de kè zhēn yǒuyìsi.",ja:"今日の授業は本当に面白かった。",k:["课","有意思"]},
+      {zh:"作业好多，今晚要加油了。",py:"Zuòyè hǎo duō, jīn wǎn yào jiāyóu le.",ja:"課題がたくさん、今夜は頑張らないと。",k:["作业","加油"]},
+      {zh:"终于下课了，好累。",py:"Zhōngyú xià kè le, hǎo lèi.",ja:"やっと授業が終わった、疲れた。",k:["下课","累"]},
+    ],
+  },
+  tau:{
+    approaching:[
+      {zh:"今天要去找研究生前辈聊聊。",py:"Jīntiān yào qù zhǎo yánjiūshēng qiánbèi liáoliao.",ja:"今日は大学院の先輩に話を聞きに行こう。",k:["研究生","前辈"]},
+      {zh:"我有点儿紧张，不知道怎么开口。",py:"Wǒ yǒudiǎnr jǐnzhāng, bù zhīdào zěnme kāikǒu.",ja:"少し緊張して、どう切り出せばいいかわからない。",k:["紧张","开口"]},
+    ],
+    indoor:[
+      {zh:"请问，可以请教您一个问题吗？",py:"Qǐngwèn, kěyǐ qǐngjiào nín yī gè wèntí ma?",ja:"一つお伺いしてもよいでしょうか？",k:["请教","问题"]},
+      {zh:"我的研究方向是环境信息学。",py:"Wǒ de yánjiū fāngxiàng shì huánjìng xìnxī xué.",ja:"私の研究分野は環境情報学です。",k:["研究","环境信息"]},
+      {zh:"您对我的研究有什么建议吗？",py:"Nín duì wǒ de yánjiū yǒu shénme jiànyì ma?",ja:"私の研究についてご意見はありますか？",k:["研究","建议"]},
+      {zh:"我想继续读研究生，您有什么建议吗？",py:"Wǒ xiǎng jìxù dú yánjiūshēng, nín yǒu shénme jiànyì ma?",ja:"大学院進学を考えていますが、アドバイスはありますか？",k:["研究生","建议"]},
+      {zh:"请多关照。",py:"Qǐng duō guānzhào.",ja:"よろしくお願いします。",k:["关照"]},
+    ],
+    departing:[
+      {zh:"学到了很多，真是受益匪浅。",py:"Xué dào le hěn duō, zhēn shì shòuyì fěiqiǎn.",ja:"たくさん学べた、本当に勉強になった。",k:["受益","学到"]},
+      {zh:"和前辈聊完感觉有方向了。",py:"Hé qiánbèi liáo wán gǎnjué yǒu fāngxiàng le.",ja:"先輩と話し終えて、方向性が見えてきた。",k:["前辈","方向"]},
+    ],
+  },
+  delta:{
+    approaching:[
+      {zh:"今天要去找研究生前辈聊聊。",py:"Jīntiān yào qù zhǎo yánjiūshēng qiánbèi liáoliao.",ja:"今日は大学院の先輩に話を聞きに行こう。",k:["研究生","前辈"]},
+      {zh:"我有点儿紧张，不知道怎么开口。",py:"Wǒ yǒudiǎnr jǐnzhāng, bù zhīdào zěnme kāikǒu.",ja:"少し緊張して、どう切り出せばいいかわからない。",k:["紧张","开口"]},
+    ],
+    indoor:[
+      {zh:"请问，可以请教您一个问题吗？",py:"Qǐngwèn, kěyǐ qǐngjiào nín yī gè wèntí ma?",ja:"一つお伺いしてもよいでしょうか？",k:["请教","问题"]},
+      {zh:"我的研究方向是环境信息学。",py:"Wǒ de yánjiū fāngxiàng shì huánjìng xìnxī xué.",ja:"私の研究分野は環境情報学です。",k:["研究","环境信息"]},
+      {zh:"您对我的研究有什么建议吗？",py:"Nín duì wǒ de yánjiū yǒu shénme jiànyì ma?",ja:"私の研究についてご意見はありますか？",k:["研究","建议"]},
+      {zh:"我想继续读研究生，您有什么建议吗？",py:"Wǒ xiǎng jìxù dú yánjiūshēng, nín yǒu shénme jiànyì ma?",ja:"大学院進学を考えていますが、アドバイスはありますか？",k:["研究生","建议"]},
+      {zh:"请多关照。",py:"Qǐng duō guānzhào.",ja:"よろしくお願いします。",k:["关照"]},
+    ],
+    departing:[
+      {zh:"学到了很多，真是受益匪浅。",py:"Xué dào le hěn duō, zhēn shì shòuyì fěiqiǎn.",ja:"たくさん学べた、本当に勉強になった。",k:["受益","学到"]},
+      {zh:"和前辈聊完感觉有方向了。",py:"Hé qiánbèi liáo wán gǎnjué yǒu fāngxiàng le.",ja:"先輩と話し終えて、方向性が見えてきた。",k:["前辈","方向"]},
+    ],
+  },
+  gamma:{
+    approaching:[
+      {zh:"今天要好好练习！",py:"Jīntiān yào hǎohǎo liànxí!",ja:"今日はしっかり練習するぞ！",k:["练习","好好"]},
+      {zh:"下周有比赛，有点儿紧张。",py:"Xià zhōu yǒu bǐsài, yǒudiǎnr jǐnzhāng.",ja:"来週試合があって少し緊張している。",k:["比赛","紧张"]},
+      {zh:"体育馆今天开着吗？",py:"Tǐyùguǎn jīntiān kāizhe ma?",ja:"体育館は今日開いていますか？",k:["体育馆","开"]},
+      {zh:"下下周的体育课预约了吗？",py:"Xià xià zhōu de tǐyùkè yùyuē le ma?",ja:"再来週の体育の授業予約した？",k:["体育课","预约"]},
+      {zh:"下下周的瑜伽课没抽到签。",py:"Xià xià zhōu de yújiā kè méi chōu dào qiān.",ja:"再来週のヨガの授業の抽選に外れちゃった。",k:["瑜伽","抽签"]},
+    ],
+    indoor:[
+      {zh:"你平时做什么运动？",py:"Nǐ píngshí zuò shénme yùndòng?",ja:"普段どんな運動をしていますか？",k:["运动","平时"]},
+      {zh:"你加入了什么社团？",py:"Nǐ jiārù le shénme shètuán?",ja:"どんなサークルに入っていますか？",k:["社团","加入"]},
+      {zh:"今天的练习太累了。",py:"Jīntiān de liànxí tài lèi le.",ja:"今日の練習はきつかった。",k:["练习","累"]},
+      {zh:"你的球技真厉害！",py:"Nǐ de qiújì zhēn lìhài!",ja:"プレーが本当にうまい！",k:["球技","厉害"]},
+    ],
+    departing:[
+      {zh:"今天练习真的很累。",py:"Jīntiān liànxí zhēnde hěn lèi.",ja:"今日の練習は本当に疲れた。",k:["练习","累"]},
+      {zh:"练习结束了，去吃饭吧。",py:"Liànxí jiéshù le, qù chīfàn ba.",ja:"練習が終わった、ご飯を食べに行こう。",k:["练习","吃饭"]},
+    ],
+  },
+  subway:{
+    approaching:[
+      {zh:"肚子饿了，去买点吃的吧。",py:"Dùzi è le, qù mǎi diǎn chī de ba.",ja:"お腹が空いた、何か買いに行こう。",k:["肚子","饿"]},
+      {zh:"去休息室坐一会儿吧。",py:"Qù xiūxishì zuò yīhuìr ba.",ja:"ラウンジでちょっと休もう。",k:["休息室","坐"]},
+      {zh:"今天想吃三明治。",py:"Jīntiān xiǎng chī sānmíngzhì.",ja:"今日はサンドイッチが食べたい。",k:["三明治"]},
+    ],
+    indoor:[
+      {zh:"你好，请给我一个金枪鱼三明治。",py:"Nǐ hǎo, qǐng gěi wǒ yī gè jīnqiāngyú sānmíngzhì.",ja:"こんにちは、ツナサンドを一つください。",k:["金枪鱼","三明治"]},
+      {zh:"请问有没有不辣的套餐？",py:"Qǐngwèn yǒu méiyǒu bù là de tàocān?",ja:"辛くないセットはありますか？",k:["辣","套餐"]},
+      {zh:"这里可以插电脑充电吗？",py:"Zhèlǐ kěyǐ chā diànnǎo chōngdiàn ma?",ja:"ここでパソコンの充電はできますか？",k:["充电","电脑"]},
+      {zh:"我们在这儿等一下吧。",py:"Wǒmen zài zhèr děng yīxià ba.",ja:"ここでちょっと待とう。",k:["等","这儿"]},
+      {zh:"今天的课结束了，好轻松。",py:"Jīntiān de kè jiéshù le, hǎo qīngsōng.",ja:"今日の授業が終わって、気が楽になった。",k:["课","轻松"]},
+    ],
+    departing:[
+      {zh:"吃完了，下午继续加油！",py:"Chī wán le, xiàwǔ jìxù jiāyóu!",ja:"食べ終わった、午後も頑張ろう！",k:["吃完","加油"]},
+      {zh:"休息好了，去上课了。",py:"Xiūxi hǎo le, qù shàngkè le.",ja:"十分休んだ、授業に行こう。",k:["休息","上课"]},
+    ],
+  },
+  pond:{
+    approaching:[
+      {zh:"去湖边坐坐吧。",py:"Qù hú biān zuòzuo ba.",ja:"池のほとりに座りに行こう。",k:["湖边","坐"]},
+      {zh:"今天终于可以休息了。",py:"Jīntiān zhōngyú kěyǐ xiūxi le.",ja:"今日はやっと休める。",k:["休息","终于"]},
+    ],
+    outdoor:[
+      {zh:"今天天气真好，在外面坐坐吧。",py:"Jīntiān tiānqì zhēn hǎo, zài wàimiàn zuòzuo ba.",ja:"今日は天気がいいから外で座ろう。",k:["天气","外面"]},
+      {zh:"鸭子又出来了！",py:"Yāzi yòu chūlái le!",ja:"カモがまた出てきた！",k:["鸭子"]},
+      {zh:"最近怎么样？有没有什么烦恼？",py:"Zuìjìn zěnmeyàng? Yǒu méiyǒu shénme fánnǎo?",ja:"最近どう？何か悩みはある？",k:["最近","烦恼"]},
+      {zh:"下次一起去藤沢吃饭吧。",py:"Xià cì yīqǐ qù Téngzé chīfàn ba.",ja:"今度一緒に藤沢に食べに行こう。",k:["藤沢","吃饭"]},
+      {zh:"期末考试结束了，终于可以放松了。",py:"Qīmò kǎoshì jiéshù le, zhōngyú kěyǐ fàngsōng le.",ja:"期末試験が終わって、やっとリラックスできる。",k:["期末","放松"]},
+      {zh:"水面波光粼粼的，好漂亮。",py:"Shuǐmiàn bōguāng línlín de, hǎo piàoliang.",ja:"水面がきらきら光ってきれいだね。",k:["水面","漂亮"]},
+      {zh:"今天阳光暖暖的，好舒服。",py:"Jīntiān yángguāng nuǎnnuǎn de, hǎo shūfu.",ja:"今日は日差しが暖かくて気持ちいい。",k:["阳光","舒服"]},
+      {zh:"那边有只好大的白鸟！那是什么啊？",py:"Nà biān yǒu zhī hǎo dà de bái niǎo! Nà shì shénme a?",ja:"なんかあそこに大きくて白い鳥いない！？何あれ。",k:["白鸟","那是什么"]},
+    ],
+    departing:[
+      {zh:"休息好了，继续加油吧。",py:"Xiūxi hǎo le, jìxù jiāyóu ba.",ja:"十分休んだ、また頑張ろう。",k:["休息","加油"]},
+      {zh:"今天和朋友聊得很开心。",py:"Jīntiān hé péngyou liáo de hěn kāixīn.",ja:"今日は友達とおしゃべりしてとても楽しかった。",k:["朋友","开心"]},
+      {zh:"时间过得真快，马上就要毕业了。",py:"Shíjiān guò de zhēn kuài, mǎshàng jiù yào bìyè le.",ja:"時間が経つのは早いもので、もうすぐ卒業だ。",k:["时间","毕业"]},
+    ],
+  },
+};
+
+const VOCAB = {
+  bus:[
+    {zh:"迟到",   py:"chídào",        ja:"遅刻する",          k:["迟到"]},
+    {zh:"考试",   py:"kǎoshì",        ja:"試験・テスト",       k:["考试"]},
+    {zh:"公交卡", py:"gōngjiāo kǎ",  ja:"交通カード",         k:["公交卡","公交"]},
+    {zh:"充值",   py:"chōngzhí",      ja:"チャージする",       k:["充值"]},
+    {zh:"食堂",   py:"shítáng",       ja:"食堂",              k:["食堂"]},
+    {zh:"现金",   py:"xiànjīn",       ja:"現金",              k:["现金"]},
+    {zh:"付款",   py:"fùkuǎn",        ja:"支払う",            k:["付款"]},
+    {zh:"图书馆", py:"túshūguǎn",     ja:"図書館",            k:["图书馆"]},
+    {zh:"公交车", py:"gōngjiāochē",   ja:"バス",              k:["公交车","公交"]},
+  ],
+  mu:[
+    {zh:"图书馆", py:"túshūguǎn",   ja:"図書館",             k:["图书馆"]},
+    {zh:"资料",   py:"zīliào",      ja:"資料",               k:["资料"]},
+    {zh:"借书",   py:"jiè shū",     ja:"本を借りる",          k:["借书","借"]},
+    {zh:"还书",   py:"huán shū",    ja:"本を返す",           k:["还书","还"]},
+    {zh:"续借",   py:"xùjiè",       ja:"貸出延長する",        k:["续借"]},
+    {zh:"摄像机", py:"shèxiàngjī",  ja:"ビデオカメラ",        k:["摄像机"]},
+    {zh:"打印机", py:"dǎyìnjī",     ja:"プリンター",          k:["打印机"]},
+    {zh:"模型",   py:"móxíng",      ja:"モデル・模型",        k:["模型"]},
+  ],
+  sigma:[
+    {zh:"食堂",    py:"shítáng",         ja:"食堂",               k:["食堂"]},
+    {zh:"休息室",  py:"xiūxishì",        ja:"ラウンジ・休憩室",    k:["休息室"]},
+    {zh:"便利店",  py:"biànlìdiàn",      ja:"コンビニ",           k:["便利店"]},
+    {zh:"定食",    py:"dìngshí",         ja:"定食",               k:["定食"]},
+    {zh:"学生证",  py:"xuéshēngzhèng",   ja:"学生証",             k:["学生证"]},
+    {zh:"打折",    py:"dǎzhé",           ja:"割引する",           k:["打折"]},
+    {zh:"手机支付", py:"shǒujī zhīfù",   ja:"スマホ決済",         k:["支付","手机支付"]},
+    {zh:"加热",    py:"jiārè",           ja:"温める",             k:["加热"]},
+    {zh:"打包",    py:"dǎbāo",           ja:"テイクアウト",        k:["打包"]},
+    {zh:"收据",    py:"shōujù",          ja:"レシート・領収書",    k:["收据"]},
+    {zh:"好吃",    py:"hǎo chī",         ja:"おいしい",           k:["好吃"]},
+    {zh:"便宜",    py:"piányí",          ja:"（値段が）安い",      k:["便宜"]},
+  ],
+  lecture:[
+    {zh:"课",     py:"kè",           ja:"授業",               k:["课"]},
+    {zh:"迟到",   py:"chídào",       ja:"遅刻する",           k:["迟到"]},
+    {zh:"考试",   py:"kǎoshì",       ja:"試験・テスト",        k:["考试"]},
+    {zh:"老师",   py:"lǎoshī",       ja:"先生・教師",          k:["老师"]},
+    {zh:"作业",   py:"zuòyè",        ja:"課題・宿題",          k:["作业"]},
+    {zh:"截止",   py:"jiézhǐ",       ja:"締め切り",           k:["截止"]},
+    {zh:"教授",   py:"jiàoshòu",     ja:"教授",               k:["教授"]},
+    {zh:"取消",   py:"qǔxiāo",       ja:"キャンセルする",      k:["取消"]},
+    {zh:"小组",   py:"xiǎozǔ",       ja:"グループ",           k:["小组"]},
+  ],
+  alpha:[
+    {zh:"手续",    py:"shǒuxù",          ja:"手続き",             k:["手续"]},
+    {zh:"学生证",  py:"xuéshēngzhèng",   ja:"学生証",             k:["学生证"]},
+    {zh:"在学证明", py:"zàixué zhèngmíng",ja:"在学証明書",         k:["在学","证明"]},
+    {zh:"成绩证明", py:"chéngjì zhèngmíng",ja:"成績証明書",        k:["成绩","证明"]},
+    {zh:"补办",    py:"bǔbàn",           ja:"再発行する",          k:["补办"]},
+    {zh:"预约",    py:"yùyuē",           ja:"予約（する）",        k:["预约"]},
+    {zh:"健康咨询", py:"jiànkāng zīxún", ja:"健康相談",           k:["健康","咨询"]},
+    {zh:"压力",    py:"yālì",            ja:"プレッシャー・ストレス",k:["压力"]},
+  ],
+  subway:[
+    {zh:"三明治", py:"sānmíngzhì",  ja:"サンドイッチ",          k:["三明治"]},
+    {zh:"金枪鱼", py:"jīnqiāngyú",  ja:"ツナ・マグロ",          k:["金枪鱼"]},
+    {zh:"套餐",   py:"tàocān",      ja:"セットメニュー",         k:["套餐"]},
+    {zh:"充电",   py:"chōngdiàn",   ja:"充電する",             k:["充电"]},
+    {zh:"休息室", py:"xiūxishì",    ja:"ラウンジ・休憩室",       k:["休息室"]},
+    {zh:"轻松",   py:"qīngsōng",    ja:"気楽な・リラックスする", k:["轻松"]},
+    {zh:"肚子饿", py:"dùzi è",      ja:"お腹が空く",            k:["肚子","饿"]},
+  ],
+  tau:[
+    {zh:"研究生",   py:"yánjiūshēng",        ja:"大学院生",           k:["研究生"]},
+    {zh:"前辈",    py:"qiánbèi",             ja:"先輩",              k:["前辈"]},
+    {zh:"紧张",    py:"jǐnzhāng",            ja:"緊張する",           k:["紧张"]},
+    {zh:"请教",    py:"qǐngjiào",            ja:"教えを請う",         k:["请教"]},
+    {zh:"研究方向", py:"yánjiū fāngxiàng",   ja:"研究分野・方向性",    k:["研究方向","研究"]},
+    {zh:"建议",    py:"jiànyì",              ja:"アドバイス・提案",    k:["建议"]},
+    {zh:"关照",    py:"guānzhào",            ja:"よろしくお願いする",  k:["关照"]},
+    {zh:"受益匪浅", py:"shòuyì fěiqiǎn",     ja:"大いに勉強になる",   k:["受益"]},
+  ],
+  delta:[
+    {zh:"研究生",    py:"yánjiūshēng",         ja:"大学院生",          k:["研究生"]},
+    {zh:"前辈",     py:"qiánbèi",              ja:"先輩",             k:["前辈"]},
+    {zh:"环境信息学", py:"huánjìng xìnxī xué", ja:"環境情報学",        k:["环境信息","环境"]},
+    {zh:"建议",     py:"jiànyì",               ja:"アドバイス・提案",   k:["建议"]},
+    {zh:"研究方向",  py:"yánjiū fāngxiàng",    ja:"研究分野・方向性",   k:["研究方向","研究"]},
+    {zh:"受益匪浅",  py:"shòuyì fěiqiǎn",      ja:"大いに勉強になる",  k:["受益"]},
+  ],
+  gamma:[
+    {zh:"练习",   py:"liànxí",      ja:"練習（する）",        k:["练习"]},
+    {zh:"比赛",   py:"bǐsài",       ja:"試合・競技",          k:["比赛"]},
+    {zh:"体育馆", py:"tǐyùguǎn",    ja:"体育館",             k:["体育馆"]},
+    {zh:"运动",   py:"yùndòng",     ja:"運動（する）",        k:["运动"]},
+    {zh:"社团",   py:"shètuán",     ja:"サークル・クラブ",    k:["社团"]},
+    {zh:"球技",   py:"qiújì",       ja:"球技の腕前",          k:["球技"]},
+    {zh:"厉害",   py:"lìhài",       ja:"すごい・うまい",      k:["厉害"]},
+    {zh:"体育课", py:"tǐyùkè",      ja:"体育の授業",          k:["体育课"]},
+    {zh:"瑜伽",   py:"yújiā",       ja:"ヨガ",               k:["瑜伽"]},
+    {zh:"抽签",   py:"chōuqiān",    ja:"抽選する",           k:["抽签"]},
+  ],
+  pond:[
+    {zh:"湖边",   py:"hú biān",     ja:"池のほとり",          k:["湖边"]},
+    {zh:"休息",   py:"xiūxi",       ja:"休む・休憩",          k:["休息"]},
+    {zh:"鸭子",   py:"yāzi",        ja:"カモ・アヒル",        k:["鸭子"]},
+    {zh:"天气",   py:"tiānqì",      ja:"天気",               k:["天气"]},
+    {zh:"水面",   py:"shuǐmiàn",    ja:"水面",               k:["水面"]},
+    {zh:"阳光",   py:"yángguāng",   ja:"日差し・陽光",        k:["阳光"]},
+    {zh:"放松",   py:"fàngsōng",    ja:"リラックスする",      k:["放松"]},
+    {zh:"烦恼",   py:"fánnǎo",      ja:"悩み",               k:["烦恼"]},
+    {zh:"白鸟",   py:"bái niǎo",    ja:"白い鳥",             k:["白鸟"]},
+  ],
+};
+
+/* ================================================================
+   HELPERS
+   ================================================================ */
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function getAllPhrases(){
+  return Object.values(PH).flatMap(bld=>Object.values(bld).flat());
+}
+function getAllVocab(){
+  return Object.values(VOCAB).flat();
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================================================================
+   PARTICIPANT ID
+   ================================================================ */
+function getParticipantId(){ try{return localStorage.getItem("ctrl_pid")||"";}catch{return "";} }
+function saveParticipantId(){
+  const val = document.getElementById("pidInput").value.trim().toUpperCase();
+  if(val.length < 2){ alert("IDを入力してください（2文字以上）"); return; }
+  try{ localStorage.setItem("ctrl_pid", val); }catch{}
+  document.getElementById("pidBadge").textContent = "ID: " + val;
+  showScreen('s-home');
+  updateHomeStats();
+}
+
+/* ================================================================
+   HOME INIT
+   ================================================================ */
+function updateHomeStats(){
+  const allPh = getAllPhrases();
+  const allVoc = getAllVocab();
+  document.getElementById("phCount").textContent = allPh.length + " フレーズ（全てランダム出題）";
+  document.getElementById("vocCount").textContent = allVoc.length + " 単語（全てランダム出題）";
+  const hist = getHistory();
+  if(hist.length>0){
+    document.getElementById("homeStats").textContent =
+      `練習回数 ${hist.length}回 · 累計${hist.reduce((s,h)=>s+h.total,0)}問`;
+  }
+}
+
+/* ================================================================
+   BOOKMARKS
+   ================================================================ */
+function getMarks(type){
+  try{return new Set(JSON.parse(localStorage.getItem("ctrl_"+type+"_marks"))||[]);}catch{return new Set();}
+}
+function saveMarks(type,set){
+  try{localStorage.setItem("ctrl_"+type+"_marks",JSON.stringify([...set]));}catch{}
+}
+function toggleMark(type,zh){
+  const m=getMarks(type);
+  if(m.has(zh))m.delete(zh);else m.add(zh);
+  saveMarks(type,m);
+  return m.has(zh);
+}
+function isMarked(type,zh){return getMarks(type).has(zh);}
+
+/* ================================================================
+   PRACTICE SESSION
+   ================================================================ */
+let sess=null, recog=null;
+
+function startPractice({mode, items, wrongOnly=false, markedOnly=false}){
+  let pool = items || (mode==="phrase" ? getAllPhrases() : getAllVocab());
+  if(wrongOnly && sess){
+    pool = sess.results.filter(r=>!r.ok).map(r=>r.item);
+  }
+  if(markedOnly){
+    const m = getMarks(mode);
+    pool = (items||pool).filter(it=>m.has(it.zh));
+  }
+  if(pool.length === 0){ alert("練習できるアイテムがありません。"); return; }
+  pool = shuffle(pool);
+  sess = {mode, items:pool, idx:0, correct:0, results:[], startTime:Date.now()};
+  showScreen('s-practice');
+  document.getElementById("pracTitle").textContent = mode==="phrase"?"フレーズ練習":"単語練習";
+  document.getElementById("pracSub").textContent = "全"+pool.length+"問・ランダム出題";
+  renderItem();
+}
+
+function startAllPhrases(){ startPractice({mode:"phrase"}); }
+function startAllVocab(){ startPractice({mode:"vocab"}); }
+function practiceMarkedPhrases(){ startPractice({mode:"phrase",markedOnly:true}); }
+function practiceMarkedVocab(){ startPractice({mode:"vocab",markedOnly:true}); }
+function practiceWrong(){ startPractice({mode:sess.mode,wrongOnly:true}); }
+
+function renderItem(){
+  if(!sess) return;
+  const item = sess.items[sess.idx];
+  const pct = (sess.idx/sess.items.length*100).toFixed(0);
+  document.getElementById("progLabel").textContent = `${sess.idx+1} / ${sess.items.length}`;
+  document.getElementById("progScore").textContent = `正解 ${sess.correct}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("cardZh").textContent = item.zh;
+  document.getElementById("cardPy").textContent = "";
+  document.getElementById("cardJa").textContent = "";
+  document.getElementById("cardHint").textContent = "マイクを押して発音してみよう";
+  document.getElementById("resultBanner").classList.remove("show");
+  document.getElementById("btnNext").style.display = "none";
+  resetMic();
+}
+
+function showAnswer(){
+  if(!sess) return;
+  const item = sess.items[sess.idx];
+  document.getElementById("cardPy").textContent = item.py;
+  document.getElementById("cardJa").textContent = item.ja;
+  document.getElementById("cardHint").textContent = "";
+}
+
+function skipItem(){
+  if(!sess) return;
+  sess.results.push({item:sess.items[sess.idx], ok:false, rec:"（スキップ）"});
+  showBanner("skip","スキップ","");
+}
+
+function showBanner(type, msg, rec){
+  document.getElementById("rbannerInner").className = "rbanner " + type;
+  document.getElementById("rbannerIcon").textContent = type==="ok"?"✓":type==="ng"?"✗":"→";
+  document.getElementById("rbannerMsg").textContent = msg;
+  document.getElementById("rbannerRec").textContent = rec;
+  document.getElementById("resultBanner").classList.add("show");
+  document.getElementById("btnNext").style.display = "block";
+  stopMic();
+}
+
+function nextItem(){
+  if(!sess) return;
+  sess.idx++;
+  if(sess.idx >= sess.items.length){
+    finishSession();
+  } else {
+    renderItem();
+  }
+}
+
+function finishSession(){
+  const dur = Math.round((Date.now()-sess.startTime)/1000);
+  const total = sess.results.length;
+  const correct = sess.results.filter(r=>r.ok).length;
+  const acc = total>0 ? (correct/total*100).toFixed(0) : 0;
+
+  // ログ送信
+  sendLog({
+    participant_id: getParticipantId(),
+    condition: "control",
+    mode: sess.mode,
+    total_items: total,
+    correct,
+    accuracy: parseFloat((correct/(total||1)).toFixed(3)),
+    duration_sec: dur,
+    timestamp: new Date().toISOString(),
+    session_id: Date.now().toString(36)
+  });
+
+  // 履歴保存
+  saveHistory({
+    mode: sess.mode,
+    total, correct, acc, dur,
+    date: new Date().toLocaleString("ja-JP")
+  });
+
+  // 結果画面
+  document.getElementById("resTitle").textContent =
+    correct===total ? "パーフェクト！" : "お疲れ様でした！";
+  document.getElementById("resScore").textContent = `${correct} / ${total}`;
+  document.getElementById("resSub").textContent = `正答率 ${acc}%  ·  所要時間 ${Math.floor(dur/60)}分${dur%60}秒`;
+  document.getElementById("btnWrong").disabled = sess.results.every(r=>r.ok);
+
+  const list = document.getElementById("resultList");
+  list.innerHTML = sess.results.map(r=>`
+    <div class="result-item">
+      <span class="r-status">${r.ok?"✓":"✗"}</span>
+      <div>
+        <div class="r-zh">${r.item.zh}</div>
+        <div class="r-ja">${r.item.ja}</div>
+        ${r.rec&&r.rec!=="（スキップ）"?`<div class="r-ja" style="color:var(--tx3)">認識: ${r.rec}</div>`:""}
+      </div>
+    </div>`).join("");
+
+  showScreen('s-result');
+  updateHomeStats();
+}
+
+/* ================================================================
+   SPEECH RECOGNITION
+   ================================================================ */
+function resetMic(){
+  const btn = document.getElementById("btnMic");
+  btn.className = "btn-mic";
+  document.getElementById("micIcon").textContent = "🎤";
+  document.getElementById("micLabel").textContent = "マイクを押して発音";
+  if(recog){try{recog.stop();}catch{} recog=null;}
+}
+function stopMic(){ resetMic(); }
+
+function toggleMic(){
+  if(!sess) return;
+  const btn = document.getElementById("btnMic");
+  if(recog){
+    try{recog.stop();}catch{}
+    recog=null; resetMic(); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert("このブラウザは音声認識に対応していません。"); return; }
+  recog = new SR();
+  recog.lang = "zh-CN";
+  recog.interimResults = false;
+  recog.maxAlternatives = 5;
+  recog.start();
+  btn.className = "btn-mic listening";
+  document.getElementById("micIcon").textContent = "●";
+  document.getElementById("micLabel").textContent = "認識中…（もう一度押すと停止）";
+
+  recog.onresult = e => {
+    const item = sess.items[sess.idx];
+    let best="", ok=false;
+    for(let i=0;i<e.results[0].length;i++){
+      const t=e.results[0][i].transcript.replace(/\s/g,"");
+      if(!best)best=t;
+      if(judge(item,t)){ok=true;best=t;break;}
+    }
+    document.getElementById("cardPy").textContent = item.py;
+    document.getElementById("cardJa").textContent = item.ja;
+    document.getElementById("cardHint").textContent = "";
+    if(ok){
+      sess.correct++;
+      sess.results.push({item,ok:true,rec:best});
+      showBanner("ok","正解！",best);
+    } else {
+      sess.results.push({item,ok:false,rec:best});
+      showBanner("ng","惜しい…もう一度挑戦してみよう",`認識結果: ${best||"（聞き取れず）"}`);
+    }
+    recog=null;
+  };
+  recog.onerror = ()=>{ recog=null; resetMic(); };
+  recog.onend   = ()=>{ if(recog)recog=null; };
+}
+
+function judge(item,rec){
+  const r=rec.replace(/\s|。|，|？|！|…/g,"");
+  if(item.k && item.k.some(kw=>r.includes(kw.replace(/\s/g,"")))) return true;
+  const zh=item.zh.replace(/\s|。|，|？|！|…/g,"");
+  const overlap=[...zh].filter(c=>r.includes(c)).length;
+  return overlap/zh.length >= 0.6;
+}
+
+/* ================================================================
+   PHRASE / VOCAB LIST
+   ================================================================ */
+function showPhraseList(){
+  const all = getAllPhrases();
+  const marks = getMarks("phrase");
+  document.getElementById("phBody").innerHTML = all.map(item=>{
+    const on = marks.has(item.zh);
+    return `<div class="list-item">
+      <div class="li-main">
+        <div class="li-zh">${item.zh}</div>
+        <div class="li-py">${item.py}</div>
+        <div class="li-ja">${item.ja}</div>
+      </div>
+      <button class="btn-mark ${on?"on":""}" onclick="toggleMarkAndRender('phrase','${item.zh.replace(/'/g,"&apos;")}',this)">
+        ${on?"★":"☆"}
+      </button>
+    </div>`;
+  }).join("");
+  showScreen('s-phrases');
+}
+
+function showVocabList(){
+  const all = getAllVocab();
+  const marks = getMarks("vocab");
+  document.getElementById("vocBody").innerHTML = all.map(item=>{
+    const on = marks.has(item.zh);
+    return `<div class="list-item">
+      <div class="li-main">
+        <div class="li-zh">${item.zh}</div>
+        <div class="li-py">${item.py}</div>
+        <div class="li-ja">${item.ja}</div>
+      </div>
+      <button class="btn-mark ${on?"on":""}" onclick="toggleMarkAndRender('vocab','${item.zh.replace(/'/g,"&apos;")}',this)">
+        ${on?"★":"☆"}
+      </button>
+    </div>`;
+  }).join("");
+  showScreen('s-vocab');
+}
+
+function toggleMarkAndRender(type, zh, btn){
+  const on = toggleMark(type, zh);
+  btn.textContent = on?"★":"☆";
+  btn.classList.toggle("on", on);
+}
+
+/* ================================================================
+   HISTORY
+   ================================================================ */
+function getHistory(){
+  try{return JSON.parse(localStorage.getItem("ctrl_hist"))||[];}catch{return [];}
+}
+function saveHistory(entry){
+  const h=getHistory();
+  h.unshift(entry);
+  if(h.length>50)h.pop();
+  try{localStorage.setItem("ctrl_hist",JSON.stringify(h));}catch{}
+}
+function goHistory(){
+  const hist = getHistory();
+  const total = hist.reduce((s,h)=>s+h.total,0);
+  const correct = hist.reduce((s,h)=>s+h.correct,0);
+  document.getElementById("hStats").textContent =
+    hist.length>0 ? `累計${hist.length}回  ${correct}/${total}問` : "";
+  document.getElementById("hBody").innerHTML = hist.length===0
+    ? `<div style="padding:40px 20px;text-align:center;color:var(--tx3)">まだ練習履歴がありません</div>`
+    : hist.map(h=>`
+      <div class="h-item">
+        <div class="h-item-title">${h.mode==="phrase"?"フレーズ練習":"単語練習"}</div>
+        <div class="h-item-meta">${h.date}  ·  ${Math.floor(h.dur/60)}分${h.dur%60}秒</div>
+        <span class="h-item-score">${h.correct}/${h.total}問  正答率${h.acc}%</span>
+      </div>`).join("");
+  showScreen('s-history');
+}
+
+/* ================================================================
+   GAS LOG SENDER
+   ================================================================ */
+async function sendLog(data){
+  if(!GAS_URL){ return; }
+  try{
+    await fetch(GAS_URL, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify(data)
+    });
+    showSendStatus("練習記録を送信しました");
+  }catch(e){
+    showSendStatus("記録の送信に失敗しました（データはローカルに保存済み）");
+  }
+}
+function showSendStatus(msg){
+  const el=document.getElementById("sendStatus");
+  el.textContent=msg;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),3000);
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+(function init(){
+  const pid = getParticipantId();
+  if(!pid){
+    showScreen('s-setup');
+  } else {
+    document.getElementById("pidBadge").textContent = "ID: " + pid;
+    showScreen('s-home');
+    updateHomeStats();
+  }
+})();
+</script>
+</body>
+</html>
