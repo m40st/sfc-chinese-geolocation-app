@@ -849,7 +849,7 @@ function startPractice({mode, items, wrongOnly=false, markedOnly=false}){
     pool = (items||pool).filter(it=>m.has(it.zh));
   }
   if(pool.length === 0){ alert("練習できるアイテムがありません。"); return; }
-  pool = shuffle(pool);
+  pool = shuffle(pool).slice(0, 10);
   sess = {mode, items:pool, idx:0, correct:0, results:[], startTime:Date.now()};
   showScreen('s-practice');
   document.getElementById("pracTitle").textContent = mode==="phrase"?"フレーズ練習":"単語練習";
